@@ -1,0 +1,16 @@
+# В сборку передаём только файлы демо, без Backend, документов и секретов.
+**
+!Dockerfile
+!.dockerignore
+!docker/
+!docker/nginx.conf.template
+!frontend/
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/src/
+!frontend/src/**
+!frontend/public/
+!frontend/public/**
