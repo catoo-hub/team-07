@@ -19,9 +19,9 @@ After [local setup](#local-development), sign in with the manager fixture listed
 3. Open **Протоколы** (Protocols) to inspect the import/review flow. Document processing is simulated.
 4. Sign out and use the employee fixture to compare the available routes. **Сбросить демо** (Reset demo) restores this browser's fixture data and removes local edits.
 
-## Contribution and code guide
+## My contribution and code guide
 
-Nikita Vakhrushev's stated contribution covers requirements, interface design, architecture, implementation review, and security/operations decisions, using AI-assisted development. This is a team hackathon project; individual source files are not presented as exclusively his work.
+This is a team hackathon project. I work on requirements, interface design and architecture, review the implementation, and handle security and operational decisions. I actively use AI-assisted development.
 
 | Area | Source | Design decision to examine |
 | --- | --- | --- |
