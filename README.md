@@ -6,6 +6,31 @@ A hackathon demo for reviewing meeting protocols and tracking the resulting task
 
 **Status:** browser-only demo. Data is stored in `localStorage` per browser and origin. DOCX import simulates document processing; it does not call GigaChat or another AI service. Demo login is not production authentication.
 
+## Demo walkthrough
+
+![Manager dashboard with the bundled demo dataset](docs/media/dashboard-demo.png)
+
+Captured from the running local app on 3 December 2026. Names, tasks, dates, and metrics come from the bundled demo dataset; they are not customer data or measured business results. The interface is currently in Russian.
+
+After [local setup](#local-development), sign in with the manager fixture listed below:
+
+1. Open **Обзор** (Overview) to inspect overdue tasks and items awaiting acceptance.
+2. Open **Реестр задач** (Task register), filter the list, and inspect a task's result and history.
+3. Open **Протоколы** (Protocols) to inspect the import/review flow. Document processing is simulated.
+4. Sign out and use the employee fixture to compare the available routes. **Сбросить демо** (Reset demo) restores this browser's fixture data and removes local edits.
+
+## My contribution and code guide
+
+This is a team hackathon project. I work on requirements, interface design and architecture, review the implementation, and handle security and operational decisions. I actively use AI-assisted development.
+
+| Area | Source | Design decision to examine |
+| --- | --- | --- |
+| Role-specific navigation | [Router](frontend/src/router/index.ts), [auth store](frontend/src/stores/auth.ts) | Manager/employee views and session state. Client-side route guards are not a production authorization boundary. |
+| Data and demo behavior | [Demo adapter](frontend/src/api/demo.ts), [HTTP client](frontend/src/api/client.ts) | Local persistence and the separate API-backed mode; the backend is absent. |
+| Task workflow | [Task detail](frontend/src/views/TaskDetailView.vue), [task components](frontend/src/components/tasks) | Result submission, deadlines, filters, and reusable UI. |
+
+The demo makes the frontend reviewable without an AI account or backend. Production authentication, authorization, document parsing, and shared persistence remain separate work.
+
 ## Features
 
 - Manager and employee views, task lists, filters, deadlines, and task results.
